@@ -1,1 +1,1 @@
-app_image_tag = "445234ab7eded350c97c6e205ca6435620fa1218"
+app_image_tag = "4406f4c7c29bda05032f4aa6d6941fbfd2f8919c"
