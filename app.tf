@@ -24,13 +24,13 @@ resource "kubernetes_namespace" "app" {
 
 resource "kubernetes_deployment" "app" {
   metadata {
-    name      = var.app_name
+    name      = "hello"
     namespace = kubernetes_namespace.app.metadata[0].name
     labels    = local.labels
   }
 
   spec {
-    replicas = var.app_replicas
+    replicas = 3
 
     selector {
       match_labels = local.labels
@@ -43,14 +43,14 @@ resource "kubernetes_deployment" "app" {
 
       spec {
         container {
-          name  = var.app_name
+          name  = "hello"
           image = "${var.app_image}:${var.app_image_tag}"
 
           # IfNotPresent is safe: tags are immutable git SHAs, and every deploy carries a new tag.
           image_pull_policy = "IfNotPresent"
 
           port {
-            container_port = var.app_container_port
+            container_port = 8080
           }
 
           resources {
@@ -68,7 +68,7 @@ resource "kubernetes_deployment" "app" {
           readiness_probe {
             http_get {
               path = "/healthz"
-              port = var.app_container_port
+              port = 8080
             }
             initial_delay_seconds = 5
             period_seconds        = 10
@@ -77,7 +77,7 @@ resource "kubernetes_deployment" "app" {
           liveness_probe {
             http_get {
               path = "/healthz"
-              port = var.app_container_port
+              port = 8080
             }
             initial_delay_seconds = 15
             period_seconds        = 20
