@@ -30,7 +30,7 @@ resource "kubernetes_deployment" "app" {
   }
 
   spec {
-    replicas = var.app_replicas
+    replicas = "3"
 
     selector {
       match_labels = local.labels
